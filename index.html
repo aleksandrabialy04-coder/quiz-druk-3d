@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pl"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Quiz: Druk 3D&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, #f5f5f7, #ffffff);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #1d1d1f;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.quiz-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 700px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 40px rgba(0,0,0,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.4s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.question {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: fadeIn 0.5s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 15px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d2d2d7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f5f5f7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.02);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers button.selected {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0071e3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #0071e3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.navigation {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.navigation button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1d1d1f;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.navigation button:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.navigation button:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: fadeIn 0.6s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="quiz-container" id="quiz"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Quiz: Druk 3D&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="content"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const questions = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Czym jest druk 3D?", a: ["Metodą obróbki skrawaniem", "Procesem tworzenia obiektów warstwa po warstwie", "Techniką malarską", "Rodzajem druku offsetowego"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Najpopularniejszą technologią druku 3D do użytku domowego jest:", a: ["SLA", "SLS", "FDM", "DLP"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Materiał najczęściej używany w drukarkach FDM to:", a: ["Proszek metalowy", "Żywica", "Filament termoplastyczny", "Papier"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Co oznacza skrót PLA?", a: ["Plastik Lekki Amatorski", "Polimer Liniowy", "Kwas polimlekowy", "Polimer syntetyczny"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Który materiał jest biodegradowalny?", a: ["ABS", "PLA", "Nylon", "PETG"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Co to jest filament?", a: ["Głowica", "Program", "Materiał do druku", "Stół"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Najczęstszy format pliku do druku 3D to:", a: ["JPG", "STL", "DOCX", "MP3"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Czym jest slicer?", a: ["Częścią drukarki", "Programem do cięcia modelu", "Rodzajem filamentu", "Typem drukarki"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Funkcja stołu roboczego to:", a: ["Chłodzenie", "Magazyn", "Utrzymanie modelu", "Sterowanie"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Wysokość warstwy oznacza:", a: ["Szerokość", "Grubość warstwy", "Wysokość modelu", "Prędkość"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Mniejsza wysokość warstwy daje:", a: ["Gorszą jakość", "Szybszy druk", "Lepszą jakość", "Więcej hałasu"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Podpory w druku 3D służą do:", a: ["Chłodzenia", "Zmiany koloru", "Podtrzymywania zwisów", "Wzmocnienia stołu"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Druk 3D NIE jest używany w:", a: ["Medycynie", "Architekturze", "Motoryzacji", "Fotografii analogowej"], correct: 3 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Problem odklejania wydruku wynika z:", a: ["Za wysokiej temp.", "Złej przyczepności", "Za wielu podpór", "Wolnego druku"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Która technologia używa żywicy?", a: ["FDM", "SLS", "SLA", "FFF"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Kalibracja drukarki to:", a: ["Czyszczenie", "Aktualizacja", "Ustawienie parametrów", "Zmiana filamentu"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Element topiący filament to:", a: ["Ekstruder", "Stół", "Rama", "Zasilacz"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "ABS oznacza:", a: ["System druku", "Akrylonitryl-butadien-styren", "Bioplastik", "System aluminiowy"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Zaletą druku 3D jest:", a: ["Wysoki koszt", "Długi czas", "Personalizacja", "Brak odpadów"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ q: "Druk 3D to przykład produkcji:", a: ["Ubytkowej", "Addytywnej", "Masowej", "Ręcznej"], correct: 1 }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let current = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let answers = Array(questions.length).fill(null);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const content = document.getElementById("content");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (current &gt;= questions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const score = answers.filter((a, i) =&gt; a === questions[i].correct).length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="result"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Twój wynik&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="font-size:22px"&gt;${score} / ${questions.length} poprawnych odpowiedzi&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const q = questions[current];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="question"&gt;${current + 1}. ${q.q}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="answers"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${q.a.map((text, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="${answers[current] === i ? 'selected' : ''}" onclick="selectAnswer(${i})"&gt;${text}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="navigation"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="prev()" ${current === 0 ? 'disabled' : ''}&gt;Wstecz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="next()" ${answers[current] === null ? 'disabled' : ''}&gt;Dalej&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectAnswer(i) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>answers[current] = i;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function next() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (current &lt; questions.length) current++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function prev() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (current &gt; 0) current--;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
